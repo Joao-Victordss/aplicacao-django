@@ -1,0 +1,49 @@
+{% extends "upload/base.html" %}
+
+{% block content %}
+<section class="hero">
+  <p class="hero-eyebrow">Entrega sem atrito</p>
+  <h1>Envie arquivos para a nuvem em segundos</h1>
+  <p>Upload direto para o volume de media; acompanhe o historico no painel de uploads.</p>
+  <div class="actions">
+    <span class="badge">Total de uploads: {{ total_documents }}</span>
+    {% if last_document %}
+      <span class="badge">Ultimo envio: {{ last_document.file.name }}</span>
+    {% else %}
+      <span class="badge">Nenhum arquivo enviado ainda</span>
+    {% endif %}
+  </div>
+</section>
+
+<div class="grid">
+  <div class="card">
+    <p class="card-title">Upload imediato</p>
+    <p class="card-subtitle">Selecione ou arraste um arquivo. O link fica disponivel assim que o envio conclui.</p>
+    <form method="post" enctype="multipart/form-data" class="upload-form">
+      {% csrf_token %}
+      <label class="upload-area" for="{{ form.file.id_for_label }}">
+        <div>
+          <strong>Selecione ou arraste aqui</strong><br>
+          <span class="muted">Formatos comuns aceitos (pdf, zip, csv, imagens, logs)</span>
+        </div>
+        <input id="{{ form.file.id_for_label }}" name="{{ form.file.html_name }}" type="file" required>
+      </label>
+      <div class="actions">
+        <button type="submit">Enviar arquivo</button>
+        <a class="btn btn-ghost" href="{% url 'upload_list' %}">Ver uploads</a>
+      </div>
+    </form>
+  </div>
+  <div class="card faint">
+    <p class="card-title">Como funciona</p>
+    <p class="card-subtitle">A aplicacao salva o arquivo em <code>media/</code> e mostra na lista ordenada por data.</p>
+    <ul class="mini-list">
+      <li>Persistencia em volume (media/)</li>
+      <li>Links diretos para abrir ou baixar</li>
+      <li>Sem limite artificial de tamanho no formulario</li>
+    </ul>
+    <div class="badge" style="margin-top:12px;">Dica rapida</div>
+    <p class="muted">Use nomes descritivos. Para varios envios, clique em "Ver uploads" para conferir o resultado.</p>
+  </div>
+</div>
+{% endblock %}

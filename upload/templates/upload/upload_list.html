@@ -1,0 +1,44 @@
+{% extends "upload/base.html" %}
+
+{% block content %}
+<section class="hero">
+  <p class="hero-eyebrow">Painel de entregas</p>
+  <h1>Uploads recentes</h1>
+  <p>Visualize, valide e abra diretamente os arquivos enviados.</p>
+  <div class="actions">
+    <a class="btn" href="{% url 'upload_form' %}">Enviar novo arquivo</a>
+    <span class="badge">Total: {{ total_documents }}</span>
+  </div>
+</section>
+
+<div class="table-card">
+  <table>
+    <thead>
+      <tr>
+        <th>Arquivo</th>
+        <th>Data</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for doc in documents %}
+      <tr>
+        <td>
+          <a href="{{ doc.file.url }}" target="_blank" rel="noopener">
+            {{ doc.file.name }}
+          </a>
+        </td>
+        <td class="muted">{{ doc.uploaded_at|date:"d/m/Y H:i" }}</td>
+        <td><span class="tag">Disponivel</span></td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3" class="empty-state">
+          Nenhum upload encontrado. Clique em "Enviar novo arquivo" para iniciar.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
